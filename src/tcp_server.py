@@ -11,30 +11,23 @@ def run_server():
     s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1) #free socket for other programs once server is terminated
     s.bind(("127.0.0.1",65421)) #socket ready to bind at this port
     s.listen(5)
-    s.settimeout(1.0)
     print("server is listening")
     try:
         while True:
-            try:
-                c_conn,c_address = s.accept()
-                c_conn.settimeout(5.0)
-                print("Connected successfully")
-                
+            c_conn,c_address = s.accept()
+            print("Connected successfully")
+            try:    
                 while True:
-                    try:
-                        data = c_conn.recv(1024)
-                    except socket.timeout:
-                        continue
+                    data = c_conn.recv(1024)
                     if data:
                         print(f"Received from client {data}")
                         c_conn.sendall(data)
                     else:
                         print(f"client {c_address} disconnected")
                         break
+            finally:
                 c_conn.close()
-                print(f"connection with {c_address} closed.")
-            except socket.timeout:
-                pass
+            print(f"connection with {c_address} closed.")
     except KeyboardInterrupt:
         print("\n shutting down the server")
     finally:

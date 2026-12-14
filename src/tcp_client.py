@@ -8,11 +8,14 @@ def run_client():
         c.connect(('127.0.0.1',65421))
         while True:
             message = input()
-            c.sendall(message.encode('utf-8'))
-            print(f"sent {message} ")
+            if message != "":
+                c.sendall(message.encode('utf-8'))
+                print(f"sent {message} ")
 
-            data = c.recv(1024)
-            print(f"recieved from server {data.decode('utf-8')}")
+                data = c.recv(1024)
+                print(f"recieved from server {data.decode('utf-8')}")
+            else:
+                break
     except ConnectionRefusedError:
         print("Error: Could not connect to the server")
     except KeyboardInterrupt:
